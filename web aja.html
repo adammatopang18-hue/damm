@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hacker Discord Bio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Share Tech Mono', monospace;
+    background:black;
+    overflow:hidden;
+    color:#00ff88;
+}
+
+/* MATRIX BACKGROUND */
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+/* CONTAINER */
+
+.container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+/* PROFILE */
+
+.profile{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:3px solid #00ff88;
+
+    box-shadow:
+    0 0 15px #00ff88,
+    0 0 40px #00ff88;
+
+    margin-bottom:20px;
+}
+
+/* TITLE */
+
+h1{
+    font-size:42px;
+
+    text-shadow:
+    0 0 10px #00ff88,
+    0 0 25px #00ff88;
+}
+
+/* BIO */
+
+.bio{
+    margin-top:10px;
+    margin-bottom:35px;
+    color:#66ffbb;
+}
+
+/* BUTTON */
+
+.link{
+    width:280px;
+    padding:16px;
+
+    border:2px solid #00ff88;
+    border-radius:15px;
+
+    text-decoration:none;
+    color:#00ff88;
+
+    background:rgba(0,255,136,0.06);
+
+    transition:0.3s;
+
+    box-shadow:
+    0 0 10px #00ff8855,
+    0 0 25px #00ff8833;
+}
+
+.link:hover{
+
+    background:#00ff88;
+    color:black;
+
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 20px #00ff88,
+    0 0 50px #00ff88;
+}
+
+/* FOOTER */
+
+.footer{
+    position:absolute;
+    bottom:15px;
+    color:#00aa66;
+    font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="overlay"></div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2021/11/25/audio_cb0891c0d1.mp3?filename=cyberpunk-gaming-ambient-6903.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<img class="profile"
+src="https://i.imgur.com/t9HFQvX.png">
+
+<h1>DAMM SERVER</h1>
+
+<p class="bio">
+EDUKASI SPLIT LAYAR RED FINGGER  • DAN DELTA LITE FREE
+</p>
+
+<a class="link" href="https://discord.gg/hAHunk53M">
+💻 ENTER DISCORD SERVER
+</a>
+
+</div>
+
+<div class="footer">
+SYSTEM ONLINE • 2026
+</div>
+
+<script>
+
+/* MATRIX EFFECT */
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x = 0; x < columns; x++)
+{
+    drops[x] = 1;
+}
+
+function draw()
+{
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#00ff88";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i = 0; i < drops.length; i++)
+    {
+        const text =
+        letters.charAt(Math.floor(Math.random() * letters.length));
+
+        ctx.fillText(text,i * fontSize,drops[i] * fontSize);
+
+        if(drops[i] * fontSize > canvas.height &&
+        Math.random() > 0.975)
+        {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw,33);
+
+</script>
+
+</body>
+</html>
